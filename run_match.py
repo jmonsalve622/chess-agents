@@ -20,8 +20,8 @@ def build_agent(kind, depth, seed):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--a", default="minimax", choices=["random", "greedy", "minimax"])
-    parser.add_argument("--b", default="random", choices=["random", "greedy", "minimax"])
+    parser.add_argument("-a", default="minimax", choices=["random", "greedy", "minimax"])
+    parser.add_argument("-b", default="random", choices=["random", "greedy", "minimax"])
     parser.add_argument("--games", type=int, default=10)
     parser.add_argument("--depth", type=int, default=3)  # solo afecta a minimax
     parser.add_argument("--seed", type=int, default=0)
