@@ -4,10 +4,10 @@ import pytest
 from agents.minimax_agent import (
     MinimaxAgent,
     evaluate,
-    pareja_alfiles,
-    peones_aislados,
-    peones_doblados,
-    torre_columna_abierta,
+    bishop_pair,
+    isolated_pawns,
+    doubled_pawns,
+    rook_on_open_file,
 )
 from agents.random_agent import RandomAgent
 from env import ChessEnv
@@ -50,10 +50,10 @@ def test_positional_weights():
 
 def test_heuristic_features():
     # Comprueba que detecta correctamente los conceptos posicionales
-    assert peones_doblados(chess.Board("4k3/8/8/8/4P3/4P3/8/4K3 w - - 0 1"), chess.WHITE) == 1
-    assert peones_aislados(chess.Board("4k3/8/8/8/7P/8/PP6/4K3 w - - 0 1"), chess.WHITE) == 1
-    assert pareja_alfiles(chess.Board("4k3/8/8/8/8/8/8/2B1KB2 w - - 0 1"), chess.WHITE) == 1
-    assert torre_columna_abierta(chess.Board("4k3/8/8/8/8/8/7P/R3K2R w - - 0 1"), chess.WHITE) == 1
+    assert doubled_pawns(chess.Board("4k3/8/8/8/4P3/4P3/8/4K3 w - - 0 1"), chess.WHITE) == 1
+    assert isolated_pawns(chess.Board("4k3/8/8/8/7P/8/PP6/4K3 w - - 0 1"), chess.WHITE) == 1
+    assert bishop_pair(chess.Board("4k3/8/8/8/8/8/8/2B1KB2 w - - 0 1"), chess.WHITE) == 1
+    assert rook_on_open_file(chess.Board("4k3/8/8/8/8/8/7P/R3K2R w - - 0 1"), chess.WHITE) == 1
 
 
 # Sanidad del Agente (Búsqueda básica)
