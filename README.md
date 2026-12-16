@@ -4,7 +4,7 @@ Proyecto en Python para enfrentar agentes de ajedrez y comparar sus resultados. 
 
 ## Requisitos
 
-- Python 3.10 o posterior.
+- Python 3.11 o posterior.
 - `pip`.
 - Para usar el agente Stockfish, instala el motor Stockfish por separado y configura en `run_match.py` la ruta a su ejecutable mediante `STOCKFISH_PATH`.
 
@@ -49,16 +49,16 @@ python run_match.py -a mcts -b minimax --games 20 --sims 500 --depth 4 --seed 42
 
 Las opciones disponibles para `-a` y `-b` son `random`, `greedy`, `minimax`, `mcts` y `stockfish`.
 
-| Opción | Descripción | Valor predeterminado |
-| --- | --- | --- |
-| `-a` | Primer agente de la serie | `minimax` |
-| `-b` | Segundo agente de la serie | `greedy` |
-| `--games` | Número de partidas | `10` |
-| `--depth` | Profundidad de búsqueda de Minimax | `3` |
-| `--sims` | Simulaciones por jugada de MCTS | `200` |
-| `--seed` | Semilla aleatoria del primer agente (el segundo usa `seed + 1`) | `0` |
-| `--elo` | Limita la fuerza de Stockfish; si se especifica, debe ser **1320 o mayor**. Si se omite, juega a su fuerza máxima. | Sin límite |
-| `--sf-depth` | Profundidad de búsqueda de Stockfish | `6` |
+| Opción       | Descripción                                                                                                        | Valor predeterminado |
+| ------------ | ------------------------------------------------------------------------------------------------------------------ | -------------------- |
+| `-a`         | Primer agente de la serie                                                                                          | `minimax`            |
+| `-b`         | Segundo agente de la serie                                                                                         | `greedy`             |
+| `--games`    | Número de partidas                                                                                                 | `10`                 |
+| `--depth`    | Profundidad de búsqueda de Minimax                                                                                 | `3`                  |
+| `--sims`     | Simulaciones por jugada de MCTS                                                                                    | `200`                |
+| `--seed`     | Semilla aleatoria del primer agente (el segundo usa `seed + 1`)                                                    | `0`                  |
+| `--elo`      | Limita la fuerza de Stockfish; si se especifica, debe ser **1320 o mayor**. Si se omite, juega a su fuerza máxima. | Sin límite           |
+| `--sf-depth` | Profundidad de búsqueda de Stockfish                                                                               | `6`                  |
 
 Ejemplo con dos agentes aleatorios:
 
