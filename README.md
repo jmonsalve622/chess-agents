@@ -6,7 +6,7 @@ Proyecto en Python para enfrentar agentes de ajedrez y comparar sus resultados. 
 
 - Python 3.10 o posterior.
 - `pip`.
-- Para usar la clase opcional `StockfishAgent`, también se necesita instalar Stockfish y conocer la ruta a su ejecutable. Stockfish no está incluido en las opciones del comando `run_match.py`.
+- Para usar el agente Stockfish, instala el motor Stockfish por separado y configura en `run_match.py` la ruta a su ejecutable mediante `STOCKFISH_PATH`.
 
 ## Instalación y uso
 
@@ -47,7 +47,7 @@ El comando ejecuta por defecto 10 partidas entre Minimax (blancas en la primera 
 python run_match.py -a mcts -b minimax --games 20 --sims 500 --depth 4 --seed 42
 ```
 
-Las opciones disponibles para `-a` y `-b` son `random`, `greedy`, `minimax` y `mcts`.
+Las opciones disponibles para `-a` y `-b` son `random`, `greedy`, `minimax`, `mcts` y `stockfish`.
 
 | Opción | Descripción | Valor predeterminado |
 | --- | --- | --- |
@@ -57,6 +57,8 @@ Las opciones disponibles para `-a` y `-b` son `random`, `greedy`, `minimax` y `m
 | `--depth` | Profundidad de búsqueda de Minimax | `3` |
 | `--sims` | Simulaciones por jugada de MCTS | `200` |
 | `--seed` | Semilla aleatoria del primer agente (el segundo usa `seed + 1`) | `0` |
+| `--elo` | Limita la fuerza de Stockfish; si se especifica, debe ser **1320 o mayor**. Si se omite, juega a su fuerza máxima. | Sin límite |
+| `--sf-depth` | Profundidad de búsqueda de Stockfish | `6` |
 
 Ejemplo con dos agentes aleatorios:
 
@@ -66,13 +68,29 @@ python run_match.py -a random -b random --games 50 --seed 7
 
 En Windows, los mismos argumentos se pasan a `python run_match.py` desde PowerShell o `cmd.exe`.
 
+### Usar Stockfish
+
+`run_match.py` ya permite elegir `stockfish` para cualquiera de los dos jugadores. Antes de ejecutarlo, instala el motor y cambia `STOCKFISH_PATH` en `run_match.py` para que apunte al ejecutable de tu sistema. Por ejemplo, en Linux/macOS puedes localizarlo con `which stockfish`; en Windows, usa la ruta completa al archivo `stockfish.exe`.
+
+Ejemplo de Stockfish contra Minimax, limitado a Elo 1500:
+
+```bash
+python run_match.py -a stockfish -b minimax --elo 1500 --sf-depth 8 --depth 3 --games 10
+```
+
+El argumento `--elo`, cuando se proporciona, debe ser **mayor o igual a 1320**. Si quieres que Stockfish juegue a su fuerza máxima, omite `--elo`:
+
+```bash
+python run_match.py -a stockfish -b greedy --sf-depth 8
+```
+
 ## Agentes
 
 - **Random**: elige al azar una jugada legal; sirve como referencia básica.
 - **Greedy**: evalúa cada jugada inmediata y escoge una de las mejores.
 - **Minimax**: busca varias jugadas hacia delante con negamax y poda alfa-beta.
 - **MCTS**: usa búsqueda Monte Carlo con UCT y simulaciones aleatorias.
-- **Stockfish**: adaptador UCI disponible en el código, pero requiere instalar el motor por separado y no está conectado al selector de `run_match.py`.
+- **Stockfish**: motor externo conectado mediante UCI; se puede seleccionar con `-a stockfish` o `-b stockfish`. Requiere instalar Stockfish y configurar `STOCKFISH_PATH`. La opción `--elo`, si se usa, acepta valores desde 1320; la profundidad se ajusta con `--sf-depth`.
 
 ## Estructura del proyecto
 
