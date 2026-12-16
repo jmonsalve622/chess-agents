@@ -18,7 +18,12 @@ class StockfishAgent(Agent):
             # Limita la fuerza del motor a un Elo aproximado
             options["UCI_LimitStrength"] = True
             options["UCI_Elo"] = elo
-        self.engine.configure(options)
+        try:
+            self.engine.configure(options)
+        except Exception:
+            # Si una opción es inválida (ej. Elo fuera de rango) no se deja el proceso vivo
+            self.engine.quit()
+            raise
 
     @property
     def name(self):
